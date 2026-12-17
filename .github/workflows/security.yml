@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '24.19.0'
+          node-version: '24.24.0'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check
       - run: npm run audit:prod
@@ -70,7 +70,7 @@ jobs:
             -e DOMAIN=qso.example.com \
             -v "$PWD/Caddyfile.prod:/etc/caddy/Caddyfile:ro" \
             -v "$PWD/.ci-caddy-logs:/var/log/qso-trails" \
-            caddy:2.11.4-alpine \
+            caddy:2.11.9-alpine \
             caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 
       - name: Build production app image
@@ -196,6 +196,14 @@ jobs:
           grep -Fq "/assets/embed-lotw.js?v=$ASSET_V" earth-embed.html
           ! grep -Eqi '<style([[:space:]>])' earth-embed.html
           test "$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:3000/assets/theme-pack.js?v=$ASSET_V")" = "200"
+
+      - name: Scan the smoke-tested application image
+        run: |
+          image=$(docker inspect --format '{{.Image}}' qso-trails-ci)
+          docker image save -o "$RUNNER_TEMP/qso.tar" "$image"
+          docker run --rm -v "$RUNNER_TEMP/qso.tar:/qso.tar:ro" \
+            ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --input /qso.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1
 
       - name: Clean up smoke container
         if: always()
