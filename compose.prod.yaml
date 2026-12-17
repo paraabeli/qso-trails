@@ -31,7 +31,7 @@ services:
       driver: local
       options: {max-size: "10m", max-file: "3"}
   caddy:
-    image: caddy:2.11.4-alpine
+    image: caddy:2.11.9-alpine
     restart: unless-stopped
     depends_on:
       app: {condition: service_healthy}

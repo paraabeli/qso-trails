@@ -2,7 +2,7 @@
 
 ## Requirements and commands
 
-- Node.js `>=24` (see `.nvmrc`; Docker/CI pin 24.19.0)
+- Node.js `>=24` (see `.nvmrc`; Docker/CI pin 24.24.0)
 - tracked npm lockfile
 - Docker/Compose for production validation
 

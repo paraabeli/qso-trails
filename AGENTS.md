@@ -67,7 +67,7 @@ npm run check               # all of the above
 npm run audit:prod
 ```
 
-Node `>=24` (see `.nvmrc`; Docker and CI pin 24.19.0).
+Node `>=24` (see `.nvmrc`; Docker and CI pin 24.24.0).
 
 ## Deliberate style decisions
 
